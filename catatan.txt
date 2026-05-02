@@ -1,0 +1,59 @@
+Ringkasan Website (Profil Restoran)
+- Tech stack: Next.js (App Router) + TypeScript + Tailwind CSS
+- Tujuan: Landing page profil restoran modern & elegan (tanpa admin/checkout)
+- Folder project: D:\WEBSITE\restoran
+Struktur & File Penting
+- src/app/page.tsx → semua section landing (Hero, Tentang, Menu, Promo, Testimoni, Reservasi, Galeri, Lokasi+Maps, Footer)
+- src/components/Navbar.tsx → navbar + menu mobile
+- src/app/layout.tsx → metadata + tombol floating WhatsApp
+- src/data/menus.ts → data menu andalan
+- src/data/extras.ts → data promo & testimonial
+- src/data/gallery.ts → data galeri
+- next.config.ts → allow gambar remote (Unsplash)
+Cara Jalanin & Development
+- Jalankan:
+    npm run dev
+  - URL lihat di terminal (kadang pindah ke :3001 kalau 3000 kepakai)
+- Karena Windows kamu, project sudah diset:
+  - package.json script dev memakai next dev --webpack
+Konten yang Perlu Kamu Update (paling sering)
+1) Branding
+- Nama restoran, tagline, alamat, nomor WA/telepon:
+  - src/app/page.tsx (section Hero + Lokasi/Kontak)
+  - src/components/Navbar.tsx (logo/nama)
+2) Menu
+- Tambah/hapus menu: src/data/menus.ts
+- Fields: name, description, price, category, image
+3) Promo & Testimoni
+- Promo + testimoni: src/data/extras.ts
+4) Galeri
+- Foto galeri: src/data/gallery.ts
+5) WhatsApp Floating Button
+- Link WA ada di: src/app/layout.tsx
+- Ganti nomor + template pesan di URL https://wa.me/...
+6) Google Maps
+- Embed maps ada di section lokasi (src/app/page.tsx)
+- Disarankan: ganti ke lokasi asli restoran (ambil embed dari Google Maps)
+Upgrade yang Disarankan (biar makin “pro”)
+Prioritas tinggi:
+- Custom domain + hosting (Vercel/Netlify)
+- SEO lengkap: favicon, og:image, title/description lebih detail, schema “Restaurant”
+- Optimasi gambar: pakai gambar lokal public/ untuk yang penting (Hero/Menu), supaya stabil & cepat
+Prioritas menengah:
+- Form reservasi beneran (kirim ke WhatsApp otomatis / email / Google Sheets)
+- Halaman terpisah: /menu (menu lengkap), /galeri, /promo
+- Dark mode (opsional, biar makin “kekinian”)
+Prioritas lanjut (kalau nanti mau fullstack):
+- Admin panel CRUD menu/promo/testimoni
+- Database PostgreSQL + Prisma
+- Auth admin + upload gambar
+Maintenance Checklist (biar aman)
+- Update dependency rutin:
+    npm outdated
+  npm update
+  - Jalankan lint sebelum deploy:
+    npm run lint
+  - Kalau error cache/hot reload:
+  PowerShell:
+    Remove-Item -Recurse -Force .next
+  npm run dev
